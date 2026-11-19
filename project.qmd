@@ -1,5 +1,5 @@
 ---
-title: "milestone-3"
+title: "Weight Cutting and Olympic Wrestling"
 author: Genesis
 format: html
 execute:
@@ -13,24 +13,32 @@ library(tidyverse)
 library(readxl)
 ```
 
+::: {.panel-tabset}
+
+## Exploration
+
+Use the interactive charts to compare weight-cut size with next-week regain, then explore how height and competition weight vary by Olympic division and medal status. Hover for values and drag to zoom.
+
 ```{r}
-# Load and plot Dataset 1: High-level combat athletes Rapid Weight Loss (667 athletes)
+# Load and plot Dataset 1: High-level combat athletes Rapid Weight Loss
 rwl_combat <- read_excel("data/rwl_combat_667.xlsx", sheet = 1) |>
   filter(weight_cutting_usuallykg > 0) |>
   mutate(sex = str_to_title(sex))
 
-ggplot(rwl_combat, aes(x = weight_cutting_usuallykg, y = weight_regain_nextweekcomp, color = sex)) +
+weight_cut_plot <- ggplot(rwl_combat, aes(x = weight_cutting_usuallykg, y = weight_regain_nextweekcomp, color = sex)) +
   geom_jitter(width = 0.15, height = 0.15, alpha = 0.45, size = 2) +
   geom_smooth(method = "lm", se = TRUE) +
   labs(
-    title = "Usual Pre-Competition Weight Cut vs. Post-Competition Weight Regain (n = 667)",
-    subtitle = "Athletes who cut more weight before weigh-ins experience proportionally larger post-competition rebound",
+    title = "Usual Weight Cut vs. Next-Week Regain (n = 641)",
+    subtitle = "Athletes reporting larger usual cuts also tend to report larger rebounds",
     x = "Usual Weight Cut Before Competition (kg)",
     y = "Weight Regained in Week After Competition (kg)",
     color = "Sex",
-    caption = "Source: Trends in Weight Loss Strategies in High-Level Combat Athletes (Figshare, n = 667)"
+    caption = "Source: Trends in Weight Loss Strategies in High-Level Combat Athletes (Figshare; 641 of 667 report a positive usual cut)"
   ) +
   theme_minimal()
+
+plotly::ggplotly(weight_cut_plot, tooltip = c("x", "y", "colour"))
 ```
 
 ```{r}
@@ -44,7 +52,7 @@ olympic_wrestlers <- read_csv("data/olympic_wrestlers.csv", show_col_types = FAL
     )
   )
 
-ggplot(olympic_wrestlers, aes(x = Height, y = Weight, color = medal_status)) +
+olympic_plot <- ggplot(olympic_wrestlers, aes(x = Height, y = Weight, color = medal_status)) +
   geom_point(alpha = 0.35, size = 1.5) +
   geom_smooth(method = "loess", se = FALSE, linewidth = 1) +
   facet_wrap(~ division) +
@@ -58,4 +66,14 @@ ggplot(olympic_wrestlers, aes(x = Height, y = Weight, color = medal_status)) +
     caption = "Source: 120 Years of Olympic History Dataset (n = 5,246 wrestling entries)"
   ) +
   theme_minimal()
+
+plotly::ggplotly(olympic_plot, tooltip = c("x", "y", "colour"))
 ```
+
+## Story
+
+Among the 641 combat athletes who reported a positive usual weight cut, larger cuts are associated with greater weight regain in the week after competition (correlation = 0.75). The pattern is clear in the first chart, but it does not show that cutting weight causes regain or tell us what health effects athletes experience.
+
+The Olympic data offers a different perspective: among 5,246 wrestling entries, medalists and non-medalists have the same median height (172 cm), while median competition weight is 73 kg for medalists and 71 kg for non-medalists. These small differences do not mean body size determines medal outcomes. Together, the charts show how pre-competition weight changes and Olympic competition profiles describe different parts of wrestling.
+
+:::
