@@ -1,0 +1,154 @@
+/* Smooth fade-in when switching between Quarto tabs */
+.panel-tabset .tab-pane {
+  animation: tabFadeIn 0.22s ease-out;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle lift and shadow on callout blocks and cards */
+.callout,
+.card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.callout:hover,
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Crisp hover feedback on tab buttons and filter inputs */
+.panel-tabset .nav-tabs .nav-link {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.crosstalk-input-container select,
+.crosstalk-input-container input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.crosstalk-input-container select:focus,
+.crosstalk-input-container input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Small dataset and cohort badges next to section headings */
+.dataset-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.55rem;
+  padding: 0.18rem 0.58rem 0.22rem;
+  border: 1px solid #b8d3c0;
+  border-radius: 999px;
+  background: #edf7ef;
+  color: #356347;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.dataset-badge.survey {
+  border-color: #d7c28a;
+  background: #fbf6e8;
+  color: #80621f;
+}
+
+.dataset-badge.olympic {
+  border-color: #b5c9df;
+  background: #edf4fb;
+  color: #3e6388;
+}
+
+.visual-beat {
+  margin: 1rem 0 1.25rem;
+  overflow: hidden;
+  border: 1px solid #d3e1d6;
+  border-radius: 12px;
+  background: #f8fcf9;
+  box-shadow: 0 5px 16px rgba(23, 50, 77, 0.07);
+}
+
+.visual-beat img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.visual-beat figcaption {
+  padding: 0.7rem 0.9rem;
+  color: #60748a;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Clean, single-row tab navigation on wide screens */
+.panel-tabset .nav-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.panel-tabset .nav-tabs .nav-link {
+  white-space: nowrap;
+}
+
+.panel-tabset .nav-tabs {
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.35rem 0;
+  background: #fbfdfb;
+  border-radius: 10px 10px 0 0;
+}
+
+.panel-tabset .nav-tabs .nav-item {
+  flex: 1 0 auto;
+}
+
+.panel-tabset .nav-tabs .nav-link {
+  width: 100%;
+  text-align: center;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+}
+
+.panel-tabset .nav-tabs .nav-link.active {
+  border-bottom-color: #d3a82e;
+}
+
+.panel-tabset .tab-content {
+  padding: 0.25rem 0.15rem 1.25rem;
+}
+
+h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #dce8df;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .panel-tabset .tab-pane,
+  .callout,
+  .card,
+  .panel-tabset .nav-tabs .nav-link,
+  .crosstalk-input-container select,
+  .crosstalk-input-container input {
+    animation: none !important;
+    transition: none !important;
+  }
+}
